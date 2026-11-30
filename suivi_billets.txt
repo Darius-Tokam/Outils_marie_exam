@@ -1,8 +1,8 @@
 SUIVI DES BILLETS
 =================
 
-Nom :
-Date :
+Nom : Darius Tokam
+Date : 2026-11-30
 
 Legende : [X] complete   
           [~] partiellement complete   
@@ -53,42 +53,78 @@ Rappel : l'application se sert sur http://localhost:5173/outil_marie/
 
 PARTIE 2 - BILLETS FIREBASE ET SUPABASE (avec IA, 6 points chacun)
 -----------------------------------------------------------------
-[ ] Billet 22 - Creer l'application Firebase et initialiser Firebase dans le code.
+[X] Billet 22 - Creer l'application Firebase et initialiser Firebase dans le code.
     Code : src/firebase/app.ts  (+ valeurs a coller dans src/firebase/config.ts)
+    Fait : application Web enregistree dans la console, config collee,
+    initializeApp appele une seule fois dans getFirebaseApp().
 
-[ ] Billet 23 - Ajouter le service d'authentification + utilisateur de test.
+[~] Billet 23 - Ajouter le service d'authentification + utilisateur de test.
     Code : src/firebase/app.ts
     Capture d'ecran demandee : l'utilisateur de test dans la console.
+    Fait : getAuth() branche, fournisseur Adresse e-mail/Mot de passe active, la
+    connexion fonctionne (voir billet 25). Manque : la capture de l'utilisateur de
+    test dans Authentication > Users.
 
-[ ] Billet 24 - Permettre a l'utilisateur de creer un compte.
+[X] Billet 24 - Permettre a l'utilisateur de creer un compte.
     Code : src/services/auth.ts
+    Fait : createUserWithEmailAndPassword. Preuves : screenshots/billet-24-inscription.jpg
+    et screenshots/mini-video-creation-connexion.mp4.
 
-[ ] Billet 25 - Permettre a l'utilisateur de se connecter et de se deconnecter.
+[X] Billet 25 - Permettre a l'utilisateur de se connecter et de se deconnecter.
     Code : src/services/auth.ts
+    Fait : signInWithEmailAndPassword ; la deconnexion existait deja. Preuves :
+    billet-25-deconnexion.jpg et billet-25-reconnexion.jpg.
 
-[ ] Billet 26 - Ajouter Firestore et creer la collection des activites.
+[X] Billet 26 - Ajouter Firestore et creer la collection des activites.
     Code : src/firebase/app.ts
     Capture d'ecran demandee : la collection dans la console.
+    Fait : getFirestore() branche, collection "activities" creee avec un document
+    portant owner_uid. Preuve : billet-26-document.jpg.
 
-[ ] Billet 27 - Lire les activites depuis Firestore et les afficher.
+[X] Billet 27 - Lire les activites depuis Firestore et les afficher.
     Code : src/state/activities-firestore.ts
+    Fait : getDocs sur la collection "activities", resultat affiche dans le Journal
+    des activites (Alt+2). Preuve : billet-27-lecture-firestore.jpg.
 
-[ ] Billet 28 - Ajouter une activite via le bouton "+ Nouvelle Activite" de l'entete.
+[X] Billet 28 - Ajouter une activite via le bouton "+ Nouvelle Activite" de l'entete.
     Code : src/state/activities-firestore.ts
+    Fait : batch.set() de chaque activite nouvelle ou modifiee, avec owner_uid.
+    addActivity (activities-repository.ts) attribue owner_uid et remplace le tableau
+    pour que l'ajout s'affiche tout de suite. Preuve : billet-28-ajout-immediat.jpg.
 
-[ ] Billet 29 - N'afficher que les activites ajoutees par l'utilisateur connecte.
+[X] Billet 29 - N'afficher que les activites ajoutees par l'utilisateur connecte.
     Code : src/state/activities-firestore.ts
+    Fait : requete where("owner_uid", "==", uid). Teste avec un deuxieme compte (B)
+    qui ne voit pas les activites du compte A. Preuve : billet-29-compte-b-isole.jpg.
 
-[ ] Billet 30 - Securiser l'acces aux donnees avec les regles Firestore.
+[X] Billet 30 - Securiser l'acces aux donnees avec les regles Firestore.
     Code : firestore.rules
     Capture d'ecran demandee : les regles publiees dans la console.
+    Fait : estProprietaire() compare resource.data.owner_uid a request.auth.uid ;
+    sAttribueAMoi() compare request.resource.data.owner_uid a request.auth.uid.
+    Regles publiees. Preuve : billet-30-regles.jpg.
 
-[ ] Billet 31 - Photo de profil personnalisable (stockage Supabase).
+[~] Billet 31 - Photo de profil personnalisable (stockage Supabase).
     Code : src/services/profile-photo.ts
     Consoles : creer le projet Supabase, le relier a votre projet Firebase, ecrire
     puis executer supabase-storage.sql (ses exigences sont listees dans le fichier),
     et reporter l'URL du projet et la cle publishable dans src/supabase/config.ts.
     Capture d'ecran demandee : le fichier charge dans le bucket.
+    Fait : upload (upsert) dans "<uid>/avatar" puis URL signee ; supabase-storage.sql
+    ecrit (bucket prive 2 Mo, images seulement, politiques par dossier qui verifient
+    le jeton de notre projet Firebase) ; config Supabase remplie ; Third-Party Auth
+    Firebase. La photo s'affiche dans la barre laterale (visible sur
+    billet-27-lecture-firestore.jpg). Manque : la capture du fichier dans le bucket.
+
+VERIFICATIONS (2026-11-30)
+  npm run typecheck   passe
+  npm run lint        passe
+  npm run build       reussit
+  npm test            681 tests sur 689 passent, 8 echouent. Ils touchent
+                      surtout l'onglet Configuration (departements, taches, salles,
+                      salaires, services), que les billets ne modifient pas. Le test
+                      des departements echoue aussi quand on vide la config Firebase
+                      (attente de 33 s), donc il ne vient pas du branchement Firebase.
 
 
 AVANT DE REMETTRE
