@@ -58,12 +58,12 @@ PARTIE 2 - BILLETS FIREBASE ET SUPABASE (avec IA, 6 points chacun)
     Fait : application Web enregistree dans la console, config collee,
     initializeApp appele une seule fois dans getFirebaseApp().
 
-[~] Billet 23 - Ajouter le service d'authentification + utilisateur de test.
+[X] Billet 23 - Ajouter le service d'authentification + utilisateur de test.
     Code : src/firebase/app.ts
     Capture d'ecran demandee : l'utilisateur de test dans la console.
     Fait : getAuth() branche, fournisseur Adresse e-mail/Mot de passe active, la
-    connexion fonctionne (voir billet 25). Manque : la capture de l'utilisateur de
-    test dans Authentication > Users.
+    connexion fonctionne (voir billet 25). Utilisateur de test verifie dans
+    Authentication > Users. Preuve : screenshots/billet-23-utilisateur-test.jpg.
 
 [X] Billet 24 - Permettre a l'utilisateur de creer un compte.
     Code : src/services/auth.ts
@@ -104,7 +104,7 @@ PARTIE 2 - BILLETS FIREBASE ET SUPABASE (avec IA, 6 points chacun)
     sAttribueAMoi() compare request.resource.data.owner_uid a request.auth.uid.
     Regles publiees. Preuve : billet-30-regles.jpg.
 
-[~] Billet 31 - Photo de profil personnalisable (stockage Supabase).
+[X] Billet 31 - Photo de profil personnalisable (stockage Supabase).
     Code : src/services/profile-photo.ts
     Consoles : creer le projet Supabase, le relier a votre projet Firebase, ecrire
     puis executer supabase-storage.sql (ses exigences sont listees dans le fichier),
@@ -114,9 +114,16 @@ PARTIE 2 - BILLETS FIREBASE ET SUPABASE (avec IA, 6 points chacun)
     ecrit (bucket prive 2 Mo, images seulement, politiques par dossier qui verifient
     le jeton de notre projet Firebase) ; config Supabase remplie ; Third-Party Auth
     Firebase. La photo s'affiche dans la barre laterale (visible sur
-    billet-27-lecture-firestore.jpg). Manque : la capture du fichier dans le bucket.
+    billet-27-lecture-firestore.jpg). Fichier avatar verifie dans profile-photos,
+    dossier MlmDzkEk3afmoJT5PCTD2VapGZW2 (utilisateur de test A).
+    Preuve : screenshots/billet-31-bucket-avatar.jpg.
 
 VERIFICATIONS (2026-11-30)
+  Domaine outil-marie-darius.web.app ajoute aux Authorized domains Firebase.
+  Creation, deconnexion et reconnexion reussies sur https://outil-marie-darius.web.app/
+  avec le compte de test outil-marie-web-1130@example.com.
+  Preuves : screenshots/firebase-domaine-autorise.jpg
+            screenshots/connexion-site-deploye.jpg
   npm run typecheck   passe
   npm run lint        passe
   npm run build       reussit
